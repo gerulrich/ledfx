@@ -1,4 +1,4 @@
-FROM python:3.12-bookworm AS builder
+FROM python:3.15-bookworm AS builder
 WORKDIR /app
 RUN apt-get update && \
  apt-get install -y \
@@ -18,7 +18,7 @@ RUN pip install numpy wheel
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-FROM python:3.14-slim-bookworm AS final
+FROM python:3.15-slim-bookworm AS final
 WORKDIR /app
 
 RUN apt-get update && \
